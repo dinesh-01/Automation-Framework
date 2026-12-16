@@ -4,7 +4,7 @@ Test
 Logs in with valid credentials and checks the success message.
 
 !|Script|UI|
-|$driver=|initialize;|chromehd|en-US|
+|$driver=|initialize;|chrome|en-US|
 |launchBrowser;|https://the-internet.herokuapp.com/login|$driver|
 |sendKeys;|username|id|tomsmith|$driver|
 |sendKeys;|password|id|SuperSecretPassword!|$driver|
