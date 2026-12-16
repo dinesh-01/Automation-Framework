@@ -8,3 +8,4 @@ fitnesse-tests/FitNesseRoot/files/testResults/
 *.zip
 fitnesse-tests/FitNesseRoot/PlugIns/
 .cursor/
+fitnesse-tests/FitNesseRoot/RerunLastFailures_*
