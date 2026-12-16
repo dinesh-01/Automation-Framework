@@ -12,7 +12,6 @@
 | clearValue; | input[data-ng-model="location.street2"] | cssselector |
 | sendKeys; | input[data-ng-model="location.street1"] | cssselector | ${street1} |
 | sendKeys; | input[data-ng-model="location.street2"] | cssselector | ${street2} |
-| changeElementView;|input[data-ng-model="location.city"]|cssselector|block      |
 | clearValue; | input[data-ng-model="location.city"] | cssselector |
 | sendKeys; | input[data-ng-model="location.city"] | cssselector | ${city} |
 | click; |button[data-ng-click="saveLocations()"]|cssselector|

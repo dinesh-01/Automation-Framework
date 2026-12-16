@@ -34,7 +34,7 @@
 	<dependency>
 		<groupId>org.fitnesse</groupId>
 		<artifactId>fitnesse</artifactId>
-		<version>20151230</version>
+		<version>20261101</version>
 	</dependency>
 
     <dependency>
