@@ -1,21 +1,106 @@
 # Automation Framework
 
-Java/Maven test automation framework built on FitNesse (Slim) and Selenium.
+Java / Maven test automation framework. Tests are written as wiki pages in
+[FitNesse](https://fitnesse.org) (Slim) and call Java fixtures that drive a browser
+with [Playwright](https://playwright.dev/java/) or call REST APIs over HTTP.
 
 ## Modules
 
-- `automation-core` - reusable library
-  - `web.UI` - Selenium WebDriver helpers (Chrome, Firefox, IE, Safari, remote grid)
-  - `web.Http` - HTTP/HTTPS REST request helpers
-  - `common.Common`, `common.Regex`, `common.Log` - general helpers and logging
-  - `environment.FileUtil` - file utilities
-- `fitnesse-tests` - FitNesse wiki (`FitNesseRoot`) with the test suites; depends on `automation-core`
+| Module | Purpose |
+|---|---|
+| `automation-core` | Reusable fixture library (`automation:automation-core`) |
+| `fitnesse-tests` | FitNesse wiki with the test suites; depends on `automation-core` |
+
+### `automation-core`
+
+| Class | Description |
+|---|---|
+| `web.UI` | Browser automation on Playwright for Java |
+| `web.Http` | HTTP/HTTPS REST helper (GET, POST, PUT, DELETE, headers, form parameters) |
+| `common.Common`, `common.Regex`, `common.Log` | String, date, random-data helpers and logging |
+| `environment.FileUtil` | File utilities |
+
+`web.UI` keeps the `(identifier, findBy)` style of the old Selenium fixture. `findBy` is one of
+`id`, `name`, `xpath`, `cssselector`, `classname`, `linktext`, `tagname`. The "driver" argument is a
+Playwright `Page`:
+
+```
+!|Script|UI|
+|$driver=|initialize;|chromehd|en-US|
+|launchBrowser;|https://example.com|$driver|
+|check|getPageTitle;|$driver|Example Domain|
+|closeBrowser;|$driver|
+```
+
+Supported browsers for `initialize;`: `chrome`, `chromehd` (headless Chrome), `firefox`,
+`safari` (WebKit), `edge`. Anything else starts Chromium. Set `-Dheadless=true` to force headless mode.
+
+### `fitnesse-tests`
+
+- `FitNesseRoot/FrontPage` holds a table linking to the two example suites. Each has an *open* link
+  and a *run now* link (`?suite&format=html`):
+  - `UiCases` - browser tests using `web.UI`
+  - `ApiCases` - REST tests using `web.Http` (jsonplaceholder.typicode.com)
+- `FrontPage/SetUp.wiki` imports the `common`, `environment` and `web` packages for every test.
+- The wiki uses the [Bootstrap-plus theme](https://github.com/praegus/fitnesse-bootstrap-plus-theme)
+  (theme only, not the Praegus toolchain plugin). Local CSS tweaks are in
+  `FitNesseRoot/files/fitnesse/bootstrap-plus/css/custom.css` (footer logo, tooltip box and recent
+  test history are hidden because they need the plugin).
+
+## Requirements
+
+- JDK 17 or newer (built and tested with Temurin 17; `automation-core` also compiles on JDK 25)
+- Maven 3.9+
+- Google Chrome for `chrome` / `chromehd`. Other browsers are downloaded by Playwright:
+
+```
+cd automation-core
+mvn exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install"
+```
+
+Set `JAVA_HOME`, for example in `~/.zshrc`:
+
+```
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home
+export PATH="$JAVA_HOME/bin:$PATH"
+```
 
 ## Build and run
 
 ```
-cd automation-core && mvn clean install
-cd ../fitnesse-tests && mvn test -Pfitnesse
+cd automation-core
+mvn clean install        # once, and after every change in automation-core
+
+cd ../fitnesse-tests
+mvn test -Pfitnesse      # starts FitNesse on http://localhost:4443
 ```
 
-FitNesse runs on port 4443. Requires a JDK (tested with 17) and Chrome.
+Open http://localhost:4443, then use the links on the front page to run the UI or API suite.
+Stop FitNesse with Ctrl+C. Use another port with `-Dfitnesse.port=4456`.
+
+## Library versions
+
+| Library | Version |
+|---|---|
+| Java | 17 (`release 17`) |
+| Playwright for Java | 1.66.0 |
+| FitNesse | 20261101 |
+| Bootstrap-plus theme | 2.1.0-BETA-1 |
+| Apache HttpClient | 4.5.14 |
+| reload4j (log4j 1.x API) | 1.2.26 |
+| commons-io / commons-net / commons-lang3 | 2.22.0 / 3.13.0 / 3.22.0 |
+| JUnit | 4.13.2 |
+
+## History of the clean-up
+
+- Folders renamed: `commonlibrary` -> `automation-core`, `kcV3` -> `fitnesse-tests`.
+- `web.Selenium` (Selenium 3) replaced by `web.UI` on Playwright; the chromedriver / IE driver binaries are
+  no longer used.
+- Removed unused code: Appium, database, mail, VMware, Testlink, JSON/REST (Jersey), AutoIt and other
+  helpers, together with their dependencies, resources and old wiki pages.
+- Removed old test data, run logs and the old test suites; the wiki starts fresh with example suites.
+
+## Not covered by `web.UI` (compared with the old Selenium class)
+
+`validateTabOrder`, `changeElementView`, `changeClassName`, XPath generators, frame switching (Playwright
+does not switch frames; use frame-aware locators) and the mobile/Appium features.
