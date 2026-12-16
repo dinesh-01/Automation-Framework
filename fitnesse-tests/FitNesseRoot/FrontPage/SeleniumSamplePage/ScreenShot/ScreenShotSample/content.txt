@@ -1,5 +1,0 @@
-!|Script|UI|
-|initialize;|ie|en-us|
-|launchBrowser;|http://tympanus.net/Tutorials/StickyTableHeaders/|
-|takeScreenshot;|F:\Testing\sample|
-|closeBrowser;|

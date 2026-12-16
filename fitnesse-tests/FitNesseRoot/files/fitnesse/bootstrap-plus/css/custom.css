@@ -1,0 +1,13 @@
+/* Local overrides for the bootstrap-plus theme */
+
+/* Remove the "Bootstrap+ by Praegus" logo from the footer */
+footer {
+  background-image: none !important;
+}
+
+/* Tooltip box and Recent Test History need the Praegus toolchain plugin (not installed) */
+#tooltip-div,
+#tooltip-div-edit,
+#testHistoryDiv {
+  display: none !important;
+}

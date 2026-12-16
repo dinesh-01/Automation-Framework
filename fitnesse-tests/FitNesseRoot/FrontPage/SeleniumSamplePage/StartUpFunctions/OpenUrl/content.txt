@@ -1,3 +1,0 @@
-!| Script | Selenium |
-| initialize; | chrome | en-us |
-| launchBrowser; | http://www.google.com |

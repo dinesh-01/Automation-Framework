@@ -4,9 +4,7 @@
 !path ${java.class.path}
 *!
 
-!*> '''Global Variables''' 
-!include -c .GlobalSettings.KnownCircleSettings
-!include -c .GlobalSettings.BrowserAndServerSettings
-!include -c .GlobalSettings.TestlinkSetting
-!include -c .GlobalSettings.UiVariableSettings
-*!
+|import|
+|common|
+|environment|
+|web|

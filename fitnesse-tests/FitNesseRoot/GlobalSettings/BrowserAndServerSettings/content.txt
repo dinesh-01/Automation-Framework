@@ -1,4 +1,0 @@
-!define browser {chrome}
-
-!|Script|UI|
-|setBaseUrl;|http://172.17.0.43:5566/wd/hub|
