@@ -1,0 +1,6 @@
+---
+Suite
+---
+UI test cases using the Playwright based `web.UI` fixture (headless Chrome).
+
+!contents -R2 -g -p -f -h

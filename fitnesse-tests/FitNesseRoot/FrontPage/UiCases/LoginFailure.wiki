@@ -1,0 +1,17 @@
+---
+Test
+---
+Logs in with a wrong password and checks the error message.
+
+!|Script|UI|
+|$driver=|initialize;|chromehd|en-US|
+|launchBrowser;|https://the-internet.herokuapp.com/login|$driver|
+|sendKeys;|username|id|tomsmith|$driver|
+|sendKeys;|password|id|wrong-password|$driver|
+|click;|button[type="submit"]|cssselector|$driver|
+|waitForElementToBeDisplayed;|flash|id|10|$driver|
+|$message=|getText;|flash|id|$driver|
+|closeBrowser;|$driver|
+
+!|Script|Common|
+|check|checkIfStringExistsIn;|Your password is invalid!|$message|true|

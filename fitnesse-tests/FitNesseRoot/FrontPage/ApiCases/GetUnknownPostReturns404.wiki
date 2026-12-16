@@ -1,0 +1,9 @@
+---
+Test
+---
+GET a post that does not exist and verify 404.
+
+!|Script|Http|
+|setBaseUrl;|https://jsonplaceholder.typicode.com/posts/99999|
+|getResponse;|application/json|get||
+|check|getStatusCode;|404|

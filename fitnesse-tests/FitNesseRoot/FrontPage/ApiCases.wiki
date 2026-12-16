@@ -1,0 +1,6 @@
+---
+Suite
+---
+REST API test cases using the `web.Http` fixture (public demo API: jsonplaceholder.typicode.com).
+
+!contents -R2 -g -p -f -h

@@ -1,0 +1,17 @@
+---
+Test
+---
+Logs in with valid credentials and checks the success message.
+
+!|Script|UI|
+|$driver=|initialize;|chromehd|en-US|
+|launchBrowser;|https://the-internet.herokuapp.com/login|$driver|
+|sendKeys;|username|id|tomsmith|$driver|
+|sendKeys;|password|id|SuperSecretPassword!|$driver|
+|click;|button[type="submit"]|cssselector|$driver|
+|waitForElementToBeDisplayed;|flash|id|10|$driver|
+|$message=|getText;|flash|id|$driver|
+|closeBrowser;|$driver|
+
+!|Script|Common|
+|check|checkIfStringExistsIn;|You logged into a secure area!|$message|true|

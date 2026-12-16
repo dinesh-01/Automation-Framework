@@ -1,0 +1,14 @@
+---
+Test
+---
+Opens https://example.com and checks the page title and the body text.
+
+!|Script|UI|
+|$driver=|initialize;|chromehd|en-US|
+|launchBrowser;|https://example.com|$driver|
+|check|getPageTitle;|$driver|Example Domain|
+|$text=|getText;|p|tagname|$driver|
+|closeBrowser;|$driver|
+
+!|Script|Common|
+|check|checkIfStringExistsIn;|This domain is for use in documentation examples|$text|true|

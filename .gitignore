@@ -5,3 +5,6 @@ target/
 FitNesseRoot/files/ErrorLogs/
 fitnesse-tests/FitNesseRoot/files/ErrorLogs/
 fitnesse-tests/FitNesseRoot/files/testResults/
+*.zip
+fitnesse-tests/FitNesseRoot/PlugIns/
+.cursor/

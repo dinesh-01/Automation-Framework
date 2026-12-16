@@ -1,0 +1,12 @@
+---
+Test
+---
+POST a new post and verify it is created (201).
+
+!|Script|Http|
+|setBaseUrl;|https://jsonplaceholder.typicode.com/posts|
+|$body=|getResponse;|application/json|post|!-{"title":"foo","body":"bar","userId":1}-!|
+|check|getStatusCode;|201|
+
+!|Script|Common|
+|check|checkIfStringExistsIn;|"title": "foo"|$body|true|

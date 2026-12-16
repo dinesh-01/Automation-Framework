@@ -1,0 +1,13 @@
+---
+Test
+---
+GET a single post and verify status code and body.
+
+!|Script|Http|
+|setBaseUrl;|https://jsonplaceholder.typicode.com/posts/1|
+|$body=|getResponse;|application/json|get||
+|check|getStatusCode;|200|
+
+!|Script|Common|
+|check|checkIfStringExistsIn;|"id": 1|$body|true|
+|check|checkIfStringExistsIn;|"userId": 1|$body|true|
