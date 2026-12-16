@@ -46,8 +46,15 @@ public class UI {
 	 *            browser locale, e.g. en-US
 	 */
 	public static Page initialize(String browser, String locale) {
-		playwright = Playwright.create();
 		String name = browser.toLowerCase();
+		// Chrome / Edge are launched from the locally installed browser, so there is
+		// no need to let Playwright download its own browsers on startup.
+		boolean installedBrowser = name.equals("chrome") || name.equals("chromehd") || name.equals("edge");
+		Playwright.CreateOptions createOptions = new Playwright.CreateOptions();
+		if (installedBrowser) {
+			createOptions.setEnv(java.util.Collections.singletonMap("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD", "1"));
+		}
+		playwright = Playwright.create(createOptions);
 		boolean headless = name.equals("chromehd") || "true".equals(System.getProperty("headless"));
 		BrowserType.LaunchOptions options = new BrowserType.LaunchOptions().setHeadless(headless);
 
