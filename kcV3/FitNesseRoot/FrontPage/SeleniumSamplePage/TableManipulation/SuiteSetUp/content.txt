@@ -1,7 +1,0 @@
-!contents -R2 -g -p -f -h
-
-|import|
-|common|
-|environment|
-|tools|
-|web|
