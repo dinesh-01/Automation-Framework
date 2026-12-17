@@ -127,22 +127,72 @@ public class UI {
 
 	// ---------------------------------------------------------------- locators
 
+	/** Attribute names in CSS selectors (whitelist avoids injection via the name side). */
+	private static String requireSafeCssAttributeName(String name) {
+		if (name == null || !name.matches("[a-zA-Z][a-zA-Z0-9_:-]*")) {
+			throw new IllegalArgumentException("Invalid attribute name: " + name);
+		}
+		return name;
+	}
+
+	/** Escape a value for use inside a double-quoted CSS attribute selector. */
+	private static String cssQuotedAttributeValue(String value) {
+		if (value == null) {
+			return "";
+		}
+		StringBuilder sb = new StringBuilder(value.length() + 8);
+		for (int i = 0; i < value.length(); i++) {
+			char c = value.charAt(i);
+			switch (c) {
+			case '\\':
+				sb.append("\\\\");
+				break;
+			case '"':
+				sb.append("\\\"");
+				break;
+			case '\n':
+				sb.append("\\A ");
+				break;
+			case '\r':
+				break;
+			default:
+				if (c < 0x20) {
+					sb.append(String.format("\\%06X ", (int) c));
+				} else {
+					sb.append(c);
+				}
+			}
+		}
+		return sb.toString();
+	}
+
+	/** Escape text for Playwright :text-is("...") selectors. */
+	private static String playwrightQuotedText(String text) {
+		if (text == null) {
+			return "";
+		}
+		return text.replace("\\", "\\\\").replace("\"", "\\\"");
+	}
+
 	private static String selector(String identifier, String findBy) {
+		if (identifier == null) {
+			identifier = "";
+		}
 		switch (findBy.toLowerCase()) {
 		case "id":
-			return "[id=\"" + identifier + "\"]";
+			return "[id=\"" + cssQuotedAttributeValue(identifier) + "\"]";
 		case "name":
-			return "[name=\"" + identifier + "\"]";
+			return "[name=\"" + cssQuotedAttributeValue(identifier) + "\"]";
 		case "xpath":
 			return "xpath=" + identifier;
 		case "linktext":
-			return "a:text-is(\"" + identifier + "\")";
+			return "a:text-is(\"" + playwrightQuotedText(identifier) + "\")";
 		case "cssselector":
 		case "css":
 		case "tagname":
 			return identifier;
 		case "classname":
-			return "." + identifier;
+			return "[class~=\"" + cssQuotedAttributeValue(identifier) + "\"]";
 		default:
 			throw new IllegalArgumentException("Unsupported findBy: " + findBy);
 		}
@@ -370,7 +420,9 @@ public class UI {
 	}
 
 	public void formSubmit(String action, Page driver) {
-		driver.evaluate("document.querySelector('form[action=\"" + action + "\"]').submit()");
+		driver.evaluate(
+				"action => { for (const form of document.querySelectorAll('form')) { if (form.getAttribute('action') === action) { form.submit(); return; } } }",
+				action);
 	}
 
 	public static void takeScreenshot(String fileName, Page driver) {
@@ -424,7 +476,9 @@ public class UI {
 	 * Remembers the table with the given attribute for the table helpers below.
 	 */
 	public void getTable(String attributeName, String attributeValue, Page driver) {
-		table = driver.locator("table[" + attributeName + "=\"" + attributeValue + "\"]").first();
+		String attr = requireSafeCssAttributeName(attributeName);
+		table = driver.locator(
+				"table[" + attr + "=\"" + cssQuotedAttributeValue(attributeValue) + "\"]").first();
 	}
 
 	public String getTableRowCount() {
