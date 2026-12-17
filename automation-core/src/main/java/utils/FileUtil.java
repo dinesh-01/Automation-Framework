@@ -1,4 +1,4 @@
-package environment;
+package utils;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -23,7 +23,6 @@ import org.apache.commons.io.FileUtils;
 import org.apache.commons.net.ftp.FTP;
 import org.apache.commons.net.ftp.FTPClient;
 
-import common.Log;
 
 public class FileUtil {
 	private static String ZIP_SOURCE_FOLDER = "";

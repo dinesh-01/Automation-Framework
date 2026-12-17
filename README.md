@@ -13,14 +13,16 @@ with [Playwright](https://playwright.dev/java/) or call REST APIs over HTTP.
 
 ### `automation-core`
 
+All fixtures live in the `utils` package (`src/main/java/utils/`):
+
 | Class | Description |
 |---|---|
-| `web.UI` | Browser automation on Playwright for Java |
-| `web.Http` | HTTP/HTTPS REST helper (GET, POST, PUT, DELETE, headers, form parameters) |
-| `common.Common`, `common.Regex`, `common.Log` | String, date, random-data helpers and logging |
-| `environment.FileUtil` | File utilities |
+| `utils.UI` | Browser automation on Playwright for Java |
+| `utils.Http` | HTTP/HTTPS REST helper (GET, POST, PUT, DELETE, headers, form parameters) |
+| `utils.Common`, `utils.Regex`, `utils.Log` | String, date, random-data helpers and logging |
+| `utils.FileUtil` | File utilities |
 
-`web.UI` keeps the `(identifier, findBy)` style of the old Selenium fixture. `findBy` is one of
+`utils.UI` keeps the `(identifier, findBy)` style of the old Selenium fixture. `findBy` is one of
 `id`, `name`, `xpath`, `cssselector`, `classname`, `linktext`, `tagname`. The "driver" argument is a
 Playwright `Page`:
 
@@ -39,9 +41,9 @@ Supported browsers for `initialize;`: `chrome`, `chromehd` (headless Chrome), `f
 
 - `FitNesseRoot/FrontPage` holds a table linking to the two example suites. Each has an *open* link
   and a *run now* link (`?suite&format=html`):
-  - `UiCases` - browser tests using `web.UI`
-  - `ApiCases` - REST tests using `web.Http` (jsonplaceholder.typicode.com)
-- `FrontPage/SetUp.wiki` imports the `common`, `environment` and `web` packages for every test.
+  - `UiCases` - browser tests using `utils.UI`
+  - `ApiCases` - REST tests using `utils.Http` (jsonplaceholder.typicode.com)
+- `FrontPage/SetUp.wiki` imports the `utils` package for every test.
 - The wiki uses the [Bootstrap-plus theme](https://github.com/praegus/fitnesse-bootstrap-plus-theme)
   (theme only, not the Praegus toolchain plugin). Local CSS tweaks are in
   `FitNesseRoot/files/fitnesse/bootstrap-plus/css/custom.css` (footer logo, tooltip box and recent
@@ -94,13 +96,13 @@ Stop FitNesse with Ctrl+C. Use another port with `-Dfitnesse.port=4456`.
 ## History of the clean-up
 
 - Folders renamed: `commonlibrary` -> `automation-core`, `kcV3` -> `fitnesse-tests`.
-- `web.Selenium` (Selenium 3) replaced by `web.UI` on Playwright; the chromedriver / IE driver binaries are
+- `web.Selenium` (Selenium 3) replaced by `utils.UI` on Playwright; the chromedriver / IE driver binaries are
   no longer used.
 - Removed unused code: Appium, database, mail, VMware, Testlink, JSON/REST (Jersey), AutoIt and other
   helpers, together with their dependencies, resources and old wiki pages.
 - Removed old test data, run logs and the old test suites; the wiki starts fresh with example suites.
 
-## Not covered by `web.UI` (compared with the old Selenium class)
+## Not covered by `utils.UI` (compared with the old Selenium class)
 
 `validateTabOrder`, `changeElementView`, `changeClassName`, XPath generators, frame switching (Playwright
 does not switch frames; use frame-aware locators) and the mobile/Appium features.

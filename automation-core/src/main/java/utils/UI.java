@@ -1,4 +1,4 @@
-package web;
+package utils;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -16,10 +16,9 @@ import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.options.SelectOption;
 import com.microsoft.playwright.options.WaitForSelectorState;
 
-import common.Log;
 
 /**
- * Playwright based UI helper exposed to FitNesse (Slim) as <code>web.UI</code>.
+ * Playwright based UI helper exposed to FitNesse (Slim) as <code>utils.UI</code>.
  * The method names and the (identifier, findBy) arguments are the same as the
  * old Selenium implementation; the "driver" argument is now a Playwright
  * {@link Page}.

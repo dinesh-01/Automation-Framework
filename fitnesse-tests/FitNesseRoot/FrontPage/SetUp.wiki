@@ -4,6 +4,4 @@ Static
 Common imports for every test below FrontPage.
 
 |import|
-|common|
-|environment|
-|web|
+|utils|

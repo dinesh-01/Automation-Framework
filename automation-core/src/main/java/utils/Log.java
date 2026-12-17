@@ -1,4 +1,4 @@
-package common;
+package utils;
 
 import java.io.File;
 import java.io.IOException;
@@ -6,7 +6,6 @@ import java.io.IOException;
 import org.apache.log4j.FileAppender;
 import org.apache.log4j.Logger;
 
-import environment.FileUtil;
 
 /**
  * Exposes methods to initialize logger which would write logs to: 1. Standard

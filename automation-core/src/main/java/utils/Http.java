@@ -1,4 +1,4 @@
-package web;
+package utils;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -28,7 +28,6 @@ import org.apache.http.impl.client.HttpClients;
 import org.apache.http.message.BasicHeader;
 import org.apache.http.message.BasicNameValuePair;
 
-import common.Log;
 
 /**
  * This calss is used to call https apis
