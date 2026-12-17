@@ -14,6 +14,37 @@
 	<packaging>jar</packaging>
 	<name>fitnesse-tests</name>
 
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>unpack-automation-core-agent-skills</id>
+						<phase>generate-resources</phase>
+						<goals>
+							<goal>unpack</goal>
+						</goals>
+						<configuration>
+							<overWriteReleases>true</overWriteReleases>
+							<overWriteSnapshots>true</overWriteSnapshots>
+							<artifactItems>
+								<artifactItem>
+									<groupId>automation</groupId>
+									<artifactId>automation-core</artifactId>
+									<version>${project.version}</version>
+									<includes>automation-core/**</includes>
+									<outputDirectory>${project.basedir}/.cursor/skills</outputDirectory>
+								</artifactItem>
+							</artifactItems>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
 	<dependencies>
 		<dependency>
 			<groupId>automation</groupId>

@@ -27,6 +27,11 @@
 					<include>chromedrivermac</include>
 				</includes>
 			</resource>
+			<resource>
+				<directory>src/main/resources/agent/skills</directory>
+				<targetPath>automation-core</targetPath>
+				<filtering>false</filtering>
+			</resource>
 		</resources>
 		<plugins>
 			<plugin>

@@ -39,6 +39,26 @@ Playwright `Page`:
 Supported browsers for `initialize;`: `chrome`, `chromehd` (headless Chrome), `firefox`,
 `safari` (WebKit), `edge`. Anything else starts Chromium. Set `-Dheadless=true` to force headless mode.
 
+### Agent skills (Cursor / AI IDE)
+
+Authoring skills for FitNesse live in **`automation-core`** (`src/main/resources/agent/skills/`) and ship inside the
+`automation-core` jar under `automation-core/<skill-name>/SKILL.md`.
+
+The **`fitnesse-tests`** module unpacks them on build into:
+
+`fitnesse-tests/.cursor/skills/automation-core/`
+
+Run from the repo root (or `fitnesse-tests` after `automation-core` is installed):
+
+```
+mvn generate-resources -pl fitnesse-tests -am
+```
+
+Re-run after upgrading the `automation-core` version. Open the **`fitnesse-tests`** folder as the Cursor workspace so
+these skills are discovered.
+
+Skills included: `fitnesse-ui-fixture`, `fitnesse-http-fixture`, `fitnesse-wiki-authoring`.
+
 ### `fitnesse-tests`
 
 - `FitNesseRoot/FrontPage` holds a table linking to the two example suites. Each has an *open* link
