@@ -6,6 +6,8 @@ with [Playwright](https://playwright.dev/java/) or call REST APIs over HTTP.
 
 ## Modules
 
+Maven **multi-module** project (`automation:automation-framework`). Build from the repo root.
+
 | Module | Purpose |
 |---|---|
 | `automation-core` | Reusable fixture library (`automation:automation-core`) |
@@ -60,6 +62,8 @@ cd automation-core
 mvn exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install"
 ```
 
+(or from the repo root: `mvn -pl automation-core exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install"`)
+
 Set `JAVA_HOME`, for example in `~/.zshrc`:
 
 ```
@@ -69,12 +73,20 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 ## Build and run
 
-```
-cd automation-core
-mvn clean install        # once, and after every change in automation-core
+From the **repository root**:
 
-cd ../fitnesse-tests
-mvn test -Pfitnesse      # starts FitNesse on http://localhost:4443
+```
+mvn clean install                    # builds automation-core, then fitnesse-tests
+mvn test -Pfitnesse                  # reactor runs FitNesse in fitnesse-tests (port 4443)
+```
+
+After you change fixtures in `automation-core`, run `mvn clean install` (or `mvn install -pl automation-core`) before restarting FitNesse.
+
+You can still run only one module:
+
+```
+mvn clean install -pl automation-core
+mvn test -Pfitnesse -pl fitnesse-tests -am
 ```
 
 Open http://localhost:4443, then use the links on the front page to run the UI or API suite.
