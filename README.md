@@ -84,23 +84,21 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 ## Build and run
 
-From the **repository root**:
-
-```
-mvn test -Pfitnesse -pl fitnesse-tests -am
-```
-
-With `-Pfitnesse`, Maven will (in order):
-
-1. **Install `automation-core`** when the sibling module exists (fixtures jar + agent skills).
-2. **Unpack agent skills** into `fitnesse-tests/.cursor/skills/automation-core/`.
-3. **Start FitNesse** at http://localhost:4443 (use `-Dfitnesse.port=` for another port).
-
-You can also run from the repo root without `-pl` (builds both modules; FitNesse still starts only in `fitnesse-tests`):
+From the **repository root** (the command contributors should use):
 
 ```
 mvn test -Pfitnesse
 ```
+
+That single command:
+
+1. **Installs the latest `automation-core`** (fixtures jar + agent skills packaged in the jar).
+2. **Unpacks Cursor agent skills** into `fitnesse-tests/.cursor/skills/automation-core/`.
+3. **Starts FitNesse** at http://localhost:4443 (use `-Dfitnesse.port=` for another port).
+
+You do not need `-pl` or `-am` when you run this from the repo root. The parent build always refreshes `automation-core` first so new fixture changes are picked up automatically.
+
+If you work inside the `fitnesse-tests` folder only, the same profile still runs `mvn test -Pfitnesse` there (it installs the sibling `automation-core` module when present).
 
 For a compile-only install without starting the wiki:
 

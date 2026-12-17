@@ -125,4 +125,41 @@
 			</plugins>
 		</pluginManagement>
 	</build>
+
+	<profiles>
+		<profile>
+			<id>fitnesse</id>
+			<build>
+				<plugins>
+					<plugin>
+						<artifactId>maven-antrun-plugin</artifactId>
+						<inherited>false</inherited>
+						<executions>
+							<execution>
+								<id>install-automation-core-before-fitnesse</id>
+								<phase>validate</phase>
+								<goals>
+									<goal>run</goal>
+								</goals>
+								<configuration>
+									<tasks>
+										<echo
+											message="[automation-framework] Installing latest automation-core for FitNesse..." />
+										<exec executable="mvn" dir="${maven.multiModuleProjectDirectory}"
+											failonerror="true">
+											<arg value="-q" />
+											<arg value="install" />
+											<arg value="-pl" />
+											<arg value="automation-core" />
+											<arg value="-DskipTests" />
+										</exec>
+									</tasks>
+								</configuration>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
 </project>
