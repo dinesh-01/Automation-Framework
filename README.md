@@ -44,18 +44,9 @@ Supported browsers for `initialize;`: `chrome`, `chromehd` (headless Chrome), `f
 Authoring skills for FitNesse live in **`automation-core`** (`src/main/resources/agent/skills/`) and ship inside the
 `automation-core` jar under `automation-core/<skill-name>/SKILL.md`.
 
-The **`fitnesse-tests`** module unpacks them on build into:
-
-`fitnesse-tests/.cursor/skills/automation-core/`
-
-Run from the repo root (or `fitnesse-tests` after `automation-core` is installed):
-
-```
-mvn generate-resources -pl fitnesse-tests -am
-```
-
-Re-run after upgrading the `automation-core` version. Open the **`fitnesse-tests`** folder as the Cursor workspace so
-these skills are discovered.
+The **`fitnesse-tests`** module unpacks them into `fitnesse-tests/.cursor/skills/automation-core/` automatically when
+you start FitNesse with the `fitnesse` profile (see **Build and run**). Open the **`fitnesse-tests`** folder as the
+Cursor workspace so these skills are discovered.
 
 Skills included: `fitnesse-ui-fixture`, `fitnesse-http-fixture`, `fitnesse-wiki-authoring`.
 
@@ -96,17 +87,25 @@ export PATH="$JAVA_HOME/bin:$PATH"
 From the **repository root**:
 
 ```
-mvn clean install                    # builds automation-core, then fitnesse-tests
-mvn test -Pfitnesse                  # reactor runs FitNesse in fitnesse-tests (port 4443)
-```
-
-After you change fixtures in `automation-core`, run `mvn clean install` (or `mvn install -pl automation-core`) before restarting FitNesse.
-
-You can still run only one module:
-
-```
-mvn clean install -pl automation-core
 mvn test -Pfitnesse -pl fitnesse-tests -am
+```
+
+With `-Pfitnesse`, Maven will (in order):
+
+1. **Install `automation-core`** when the sibling module exists (fixtures jar + agent skills).
+2. **Unpack agent skills** into `fitnesse-tests/.cursor/skills/automation-core/`.
+3. **Start FitNesse** at http://localhost:4443 (use `-Dfitnesse.port=` for another port).
+
+You can also run from the repo root without `-pl` (builds both modules; FitNesse still starts only in `fitnesse-tests`):
+
+```
+mvn test -Pfitnesse
+```
+
+For a compile-only install without starting the wiki:
+
+```
+mvn clean install
 ```
 
 Open http://localhost:4443, then use the links on the front page to run the UI or API suite.

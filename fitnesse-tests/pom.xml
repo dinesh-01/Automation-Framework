@@ -14,37 +14,6 @@
 	<packaging>jar</packaging>
 	<name>fitnesse-tests</name>
 
-	<build>
-		<plugins>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-dependency-plugin</artifactId>
-				<executions>
-					<execution>
-						<id>unpack-automation-core-agent-skills</id>
-						<phase>generate-resources</phase>
-						<goals>
-							<goal>unpack</goal>
-						</goals>
-						<configuration>
-							<overWriteReleases>true</overWriteReleases>
-							<overWriteSnapshots>true</overWriteSnapshots>
-							<artifactItems>
-								<artifactItem>
-									<groupId>automation</groupId>
-									<artifactId>automation-core</artifactId>
-									<version>${project.version}</version>
-									<includes>automation-core/**</includes>
-									<outputDirectory>${project.basedir}/.cursor/skills</outputDirectory>
-								</artifactItem>
-							</artifactItems>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
-		</plugins>
-	</build>
-
 	<dependencies>
 		<dependency>
 			<groupId>automation</groupId>
@@ -77,6 +46,38 @@
 					<plugin>
 						<artifactId>maven-antrun-plugin</artifactId>
 						<executions>
+							<execution>
+								<id>prepare-automation-core-and-agent-skills</id>
+								<phase>validate</phase>
+								<goals>
+									<goal>run</goal>
+								</goals>
+								<configuration>
+									<tasks>
+										<echo
+											message="Preparing automation-core jar and Cursor agent skills..." />
+										<exec executable="mvn" dir="${project.basedir}/.." failonerror="false">
+											<arg value="-q" />
+											<arg value="install" />
+											<arg value="-pl" />
+											<arg value="automation-core" />
+											<arg value="-DskipTests" />
+										</exec>
+										<mkdir dir="${project.basedir}/.cursor/skills" />
+										<echo message="Unpacking agent skills into .cursor/skills..." />
+										<exec executable="mvn" dir="${project.basedir}" failonerror="true">
+											<arg value="-q" />
+											<arg value="dependency:unpack" />
+											<arg
+												value="-Dartifact=automation:automation-core:${project.version}" />
+											<arg value="-Dincludes=automation-core/**" />
+											<arg value="-DoutputDirectory=${project.basedir}/.cursor/skills" />
+											<arg value="-DoverWriteReleases=true" />
+											<arg value="-DoverWriteSnapshots=true" />
+										</exec>
+									</tasks>
+								</configuration>
+							</execution>
 							<execution>
 								<id>start-fitnesse</id>
 								<phase>test</phase>
