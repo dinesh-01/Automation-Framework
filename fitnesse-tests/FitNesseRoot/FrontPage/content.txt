@@ -1,7 +1,8 @@
 !1 Automation Test Suites
 
 |'''Suite'''|'''Description'''|'''Open'''|'''Run now'''|
-|UI cases|Browser tests (Playwright, web.UI)|[[Open UI cases][.FrontPage.UiCases]]|[[Run UI suite][.FrontPage.UiCases?suite&format=html]]|
-|API cases|REST tests (web.Http)|[[Open API cases][.FrontPage.ApiCases]]|[[Run API suite][.FrontPage.ApiCases?suite&format=html]]|
+|UI cases|Browser tests (Playwright, utils.UI)|[[Open UI cases][.FrontPage.UiCases]]|[[Run UI suite][.FrontPage.UiCases?suite&format=html]]|
+|API cases|REST tests (utils.Http)|[[Open API cases][.FrontPage.ApiCases]]|[[Run API suite][.FrontPage.ApiCases?suite&format=html]]|
+|Utility cases|Common, Regex, FileUtil, Log helpers|[[Open utility cases][.FrontPage.UtilityCases]]|[[Run utility suite][.FrontPage.UtilityCases?suite&format=html]]|
 
 !contents -R2 -g -p -f -h

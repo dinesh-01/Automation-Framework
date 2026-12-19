@@ -1,5 +1,5 @@
 !define TEST_SYSTEM {slim}
 
-!*> '''Classpath'''
-!path ${java.class.path}
+!*> '''Slim server (Rust fixtures in automation-core, built by run-fitnesse.sh)'''
+!define COMMAND_PATTERN {../target/release/automation-core}
 *!

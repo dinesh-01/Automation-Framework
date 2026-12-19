@@ -1,0 +1,48 @@
+---
+Test
+---
+String, regex, file and log helpers through the Slim server.
+
+!|Script|Common|
+|check|checkIfStringExistsIn;|ell|hello|true|
+|check|getIndexOf;|c|abc|2|
+|check|getIndexOf;|z|abc|-1|
+|check|checkIfStringAreEqual;|a|a|true|
+|check|checkIfStringAreEqualIgnoreCase;|Rust|rUST|true|
+|check|checkIfStringAreEqualInArray;|[true, true]|true|
+|check|checkIfStringAreEqualInArray;|[true, false]|false|
+|check|getSubString;|automation|0|4|auto|
+|check|splitString;|a,b,c|,|2|c|
+|check|getSubStringByString;|key=[value];|[|]|value|
+|check|getStringLength;|hello|5|
+|check|getCurrentDateTimeStamp;|yMMdd|=~/^\d{8}$/|
+|check|getRandomNumber;|7|7|7|
+|check|getRandomIP;|=~/^\d+\.\d+\.\d+\.\d+$/|
+|check|getRandomValueFromArray;|[only]|only|
+|check|getRandomString;|6|numeric|=~/^\d{6}$/|
+|check|getResultOfCalculation;|7|*|6|42|
+|check|hashString;|abc|SHA-256|ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad|
+|check|upperCase;|rust|RUST|
+|check|getPath;|file.txt|fullpath|=~/file.txt$/|
+|check|comparisonResult;|1|<|2|true|
+|check|comparisonResult;|3|<|2|false|
+|check|comparisonResult;|2|>=|2|true|
+
+!|Script|Regex|
+|check|totalCountOfString;|a1 b22 c333|\d+|3|
+|check|removeNumberFromString;|Order #12-34|1234|
+
+!|Script|FileUtil|
+|createFileFromContent;|fixture-check.txt|hello|UTF-8|
+|appendFileContent;|fixture-check.txt|world|
+|check|getFileContent;|fixture-check.txt|=~/^hello\s+world$/|
+|replaceFileContent;|fixture-check.txt|world|rust|
+|appendFileContentOnNLIfNotExists;|fixture-check.txt|rust|
+|check|getFileContent;|fixture-check.txt|=~/^hello\s+rust$/|
+|check|findFilesWithExtension;|.|txt|=~/fixture-check.txt/|
+|deleteFiles;|[fixture-check.txt]|
+|check|findFilesWithExtension;|.|txt|[]|
+
+!|Script|Log|
+|info;|Utility checks finished|
+|check|getLogFilePath;|=~/automation.log/|

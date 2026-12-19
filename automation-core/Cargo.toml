@@ -1,0 +1,38 @@
+[package]
+name = "automation-core"
+description = "FitNesse Slim fixtures (Playwright UI, HTTP, string and file helpers) written in Rust"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "automation_core"
+
+[[bin]]
+name = "automation-core"
+path = "src/main.rs"
+
+[dependencies]
+rust_slim = { version = "0.3.1", features = ["macros"] }
+playwright-rs = "0.22.0"
+tokio = { version = "1.54.2", features = ["rt-multi-thread"] }
+reqwest = { version = "0.13.5", features = ["blocking", "form"] }
+anyhow = "1.0.105"
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["fmt", "env-filter"] }
+tracing-appender = "0.2.6"
+chrono = "0.4.46"
+rand = "0.10.5"
+fancy-regex = "0.21.0"
+md-5 = "0.11.0"
+sha1 = "0.11.0"
+sha2 = "0.11.3"
+zip = "9.10.0"
+suppaftp = "13.1.0"
+encoding_rs = "0.8.44"
+serde_json = "1.0.157"
+
+[dev-dependencies]
+tempfile = "3.27.0"

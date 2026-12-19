@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = ["automation-core", "vendor/rust_slim", "vendor/slim_protocol", "vendor/rust_slim_macros"]
+default-members = ["automation-core"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+
+# rust_slim 0.3.1 on crates.io still depends on thiserror 1 and convert_case 0.6.
+# vendor/ holds the same release with thiserror 2, convert_case 0.12 and scraper 0.29.
+# Remove this section once upstream publishes a release with those versions.
+[patch.crates-io]
+rust_slim = { path = "vendor/rust_slim" }
+slim_protocol = { path = "vendor/slim_protocol" }
+rust_slim_macros = { path = "vendor/rust_slim_macros" }

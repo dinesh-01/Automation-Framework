@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>UI playground</title>
+  <style>
+    body { font-family: sans-serif; margin: 2em; }
+    #spacer { height: 1500px; }
+    #hidden, #later { display: none; }
+  </style>
+</head>
+<body>
+  <h1>UI playground</h1>
+  <p>Local page used by FrontPage.UiCases.UiFixtureCoverage to exercise every utils.UI method.</p>
+
+  <input id="first" class="field" placeholder="First name">
+  <input id="second" class="field" placeholder="Last name">
+  <input id="disabled" disabled value="locked">
+  <label><input type="checkbox" id="agree"> I agree</label>
+
+  <select id="color">
+    <option value="r">Red</option>
+    <option value="g">Green</option>
+    <option value="b">Blue</option>
+  </select>
+
+  <ul><li>one</li><li>two</li><li>three</li></ul>
+
+  <div id="hidden">never shown</div>
+  <div id="hover-target" onmouseover="document.getElementById('hover-status').textContent = 'hovered'">Hover me</div>
+  <div id="hover-status">idle</div>
+
+  <p>
+    <button class="counter" onclick="count()">+1</button>
+    <button class="counter" onclick="count()">+1</button>
+    <button class="counter" onclick="count()">+1</button>
+    Clicks: <span id="count">0</span>
+  </p>
+
+  <p>
+    <button id="show-later" onclick="setTimeout(() => { const e = document.getElementById('later'); e.style.display = 'block'; e.textContent = 'ready'; }, 300)">Show later</button>
+    <button id="hide-later" onclick="setTimeout(() => { document.getElementById('later').style.display = 'none'; }, 300)">Hide later</button>
+    <div id="later"></div>
+  </p>
+
+  <p>
+    <button id="alert-button" onclick="alert('Hello alert')">Alert</button>
+    <button id="confirm-button" onclick="document.getElementById('confirm-result').textContent = confirm('Are you sure?') ? 'confirmed' : 'cancelled'">Confirm</button>
+    <button id="prompt-button" onclick="document.getElementById('prompt-result').textContent = prompt('Your name?') || ''">Prompt</button>
+    <span id="confirm-result"></span> <span id="prompt-result"></span>
+  </p>
+
+  <table id="people" border="1">
+    <tr><th>Name</th><th>Age</th><th>Action</th></tr>
+    <tr><td>Ann</td><td>25</td><td><button onclick="select('Ann')">Select</button></td></tr>
+    <tr><td>Bob</td><td>30</td><td><button onclick="select('Bob')">Select</button></td></tr>
+  </table>
+  <div id="selected-person"></div>
+
+  <iframe id="frame" srcdoc="<p>inside the frame</p>" title="frame"></iframe>
+
+  <form action="ui-playground.html" method="get">
+    <input type="hidden" name="submitted" value="yes">
+  </form>
+
+  <p><a href="#section">Go to section</a></p>
+  <div id="spacer"></div>
+  <h2 id="section">Section</h2>
+
+  <script>
+    function count() {
+      const e = document.getElementById('count');
+      e.textContent = String(Number(e.textContent) + 1);
+    }
+    function select(name) {
+      document.getElementById('selected-person').textContent = name;
+    }
+  </script>
+</body>
+</html>

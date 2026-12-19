@@ -9,3 +9,5 @@ fitnesse-tests/FitNesseRoot/files/testResults/
 fitnesse-tests/FitNesseRoot/PlugIns/
 .cursor/
 fitnesse-tests/FitNesseRoot/RerunLastFailures_*
+fitnesse-tests/lib/
+fitnesse-tests/screenshots/

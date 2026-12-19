@@ -1,0 +1,18 @@
+[package]
+name = "rust_slim_macros"
+version = "0.2.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Macros for the RustSlim server"
+repository = "https://github.com/killertux/temoc/tree/master/rust_slim_macros"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+convert_case = "0.12"
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "2", features = ["extra-traits", "full"] }
+
+[lib]
+proc-macro = true
